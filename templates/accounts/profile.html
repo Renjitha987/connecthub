@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }}'s Profile{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="glass-panel p-4 text-center mb-4">
+            <img src="{{ profile_user.profile.image.url }}" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover; border: 4px solid var(--accent-color);">
+            <h3>{{ profile_user.username }}</h3>
+            <p class="text-muted"><i data-lucide="map-pin" style="width: 16px;"></i> {{ profile_user.profile.location|default:"Worldwide" }}</p>
+            <p>{{ profile_user.profile.bio }}</p>
+            
+            <div class="d-flex justify-content-around my-4">
+                <div>
+                    <div class="fw-bold fs-4">{{ profile_user.posts.count }}</div>
+                    <div class="text-muted small">Posts</div>
+                </div>
+                <div>
+                    <div class="fw-bold fs-4">{{ follower_count }}</div>
+                    <div class="text-muted small">Followers</div>
+                </div>
+                <div>
+                    <div class="fw-bold fs-4">{{ following_count }}</div>
+                    <div class="text-muted small">Following</div>
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+                {% if user == profile_user %}
+                    <a href="{% url 'edit_profile' %}" class="btn btn-outline-light w-100">Edit Profile</a>
+                {% else %}
+                    <form action="{% url 'follow' profile_user.username %}" method="POST">
+                        {% csrf_token %}
+                        {% if is_following %}
+                            <button class="btn btn-danger w-100">Unfollow</button>
+                        {% else %}
+                            <button class="btn btn-primary w-100">Follow</button>
+                        {% endif %}
+                    </form>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <h4 class="mb-4">Posts</h4>
+        {% if posts %}
+            {% for post in posts %}
+                <div class="card post-card glass-panel shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{{ post.author.profile.image.url }}" class="profile-img me-2">
+                            <div>
+                                <h6 class="mb-0">{{ post.author.username }}</h6>
+                                <small class="text-muted">{{ post.created_at|timesince }} ago</small>
+                            </div>
+                        </div>
+                        <p class="card-text">{{ post.content }}</p>
+                        {% if post.image %}
+                            <img src="{{ post.image.url }}" class="post-image mb-3">
+                        {% endif %}
+                        <div class="d-flex gap-4 mt-3 pt-3 border-top">
+                            <div class="text-muted"><i data-lucide="heart" style="width: 18px;"></i> {{ post.likes.count }}</div>
+                            <div class="text-muted"><i data-lucide="message-circle" style="width: 18px;"></i> {{ post.comments.count }}</div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="glass-panel p-5 text-center">
+                <p class="text-muted mb-0">No posts yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

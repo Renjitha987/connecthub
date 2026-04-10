@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Search Results{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h4 class="mb-4">Search Results for "{{ query }}"</h4>
+        {% if results %}
+            {% for found_user in results %}
+                <div class="glass-panel p-3 mb-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <img src="{{ found_user.profile.image.url }}" class="profile-img me-3" style="width: 50px; height: 50px;">
+                        <div>
+                            <h5 class="mb-0"><a href="{% url 'profile' found_user.username %}" class="text-white text-decoration-none">{{ found_user.username }}</a></h5>
+                            <small class="text-muted">{{ found_user.profile.bio|truncatechars:100 }}</small>
+                        </div>
+                    </div>
+                    <a href="{% url 'profile' found_user.username %}" class="btn btn-primary btn-sm">View Profile</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="glass-panel p-5 text-center">
+                <i data-lucide="search-x" class="mb-3 text-muted" style="width: 48px; height: 48px;"></i>
+                <p class="text-muted mb-0">No users found matching your search.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

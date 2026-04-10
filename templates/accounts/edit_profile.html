@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="glass-panel p-5">
+            <div class="d-flex align-items-center mb-4">
+                <img src="{{ user.profile.image.url }}" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover; border: 3px solid var(--accent-color);">
+                <h2>Profile Settings</h2>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <fieldset class="mb-4">
+                    <legend class="border-bottom pb-2 mb-3 fs-5">User Information</legend>
+                    {{ u_form|crispy }}
+                </fieldset>
+                <fieldset class="mb-4">
+                    <legend class="border-bottom pb-2 mb-3 fs-5">Profile Details</legend>
+                    {{ p_form|crispy }}
+                </fieldset>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary px-4" type="submit">Update</button>
+                    <a href="{% url 'profile' user.username %}" class="btn btn-outline-light px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

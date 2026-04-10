@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Notifications - ConnectHub{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h4 class="mb-4 d-flex align-items-center gap-2">
+            <i data-lucide="bell"></i> Notifications
+        </h4>
+        
+        <div class="glass-panel overflow-hidden">
+            {% if notifications %}
+                <div class="list-group list-group-flush">
+                    {% for notification in notifications %}
+                    <div class="list-group-item bg-transparent border-bottom border-secondary border-opacity-25 p-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="{{ notification.actor.profile.image.url }}" class="profile-img" style="width: 40px; height: 40px;">
+                                <div>
+                                    <p class="mb-0">
+                                        <a href="{% url 'profile' notification.actor.username %}" class="fw-bold text-white text-decoration-none">{{ notification.actor.username }}</a>
+                                        {% if notification.notification_type == 'LIKE' %}
+                                            liked your post
+                                        {% elif notification.notification_type == 'COMMENT' %}
+                                            commented on your post
+                                        {% elif notification.notification_type == 'FOLLOW' %}
+                                            started following you
+                                        {% endif %}
+                                    </p>
+                                    <small class="text-muted">{{ notification.timestamp|timesince }} ago</small>
+                                </div>
+                            </div>
+                            {% if notification.post %}
+                            <a href="{% url 'home' %}#post-{{ notification.post.id }}" class="btn btn-outline-light btn-sm">View Post</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="p-5 text-center">
+                    <i data-lucide="bell-off" class="mb-3 text-muted" style="width: 48px; height: 48px;"></i>
+                    <p class="text-muted mb-0">No notifications yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
